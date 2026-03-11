@@ -1,0 +1,39 @@
+/* ================================
+   WhatsAppCTA.css
+   ================================ */
+
+.whatsapp-cta {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.4rem;
+  background: #25D366;
+  color: #fff;
+  border-radius: 50px;
+  box-shadow: 0 4px 24px rgba(37, 211, 102, 0.5);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: 0.88rem;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: float 4s ease-in-out infinite;
+}
+
+.whatsapp-cta:hover {
+  background: #1dba58;
+  box-shadow: 0 6px 32px rgba(37, 211, 102, 0.7);
+  transform: translateY(-4px) scale(1.04);
+}
+
+.whatsapp-cta__label {
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .whatsapp-cta { bottom: 1.2rem; right: 1.2rem; }
+  .whatsapp-cta__label { display: none; }
+  .whatsapp-cta { padding: 0.9rem; border-radius: 50%; }
+}

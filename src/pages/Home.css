@@ -1,0 +1,228 @@
+/* ============================
+   Home.css — Homepage Styles
+   ============================ */
+
+/* Hero */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: var(--gradient-hero);
+  overflow: hidden;
+  padding-top: 5rem;
+}
+
+/* Animated glow blobs */
+.hero__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.hero__blob--cyan {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, #64FFDA 0%, transparent 70%);
+  top: -150px; right: -100px;
+  animation: float 8s ease-in-out infinite;
+}
+
+.hero__blob--indigo {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, #5B21B6 0%, transparent 70%);
+  bottom: -100px; left: -50px;
+  animation: float 10s ease-in-out infinite reverse;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  padding-top: 2rem;
+  padding-bottom: 4rem;
+}
+
+.hero__eyebrow { margin-bottom: 1.5rem; }
+
+.hero__title {
+  max-width: 760px;
+  margin-bottom: 1.5rem;
+  animation-delay: 0.1s;
+}
+
+.hero__sub {
+  color: var(--color-slate-100);
+  font-size: clamp(1rem, 1.5vw, 1.18rem);
+  max-width: 560px;
+  line-height: 1.75;
+  margin-bottom: 2.5rem;
+  animation-delay: 0.2s;
+}
+
+.hero__ctas {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 4rem;
+  animation-delay: 0.3s;
+}
+
+/* Dual business cards */
+.hero__biz-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  max-width: 680px;
+}
+
+.hero__biz-card {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero__biz-card--ai:hover { border-color: rgba(100, 255, 218, 0.4); }
+.hero__biz-card--hw:hover { border-color: rgba(59, 130, 246, 0.4); }
+
+.hero__biz-card h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.hero__biz-card p {
+  font-size: 0.85rem;
+  color: var(--color-slate-200);
+}
+
+.hero__biz-icon {
+  font-size: 1.8rem;
+  color: var(--color-cyan);
+  margin-bottom: 0.4rem;
+}
+
+.hero__biz-icon--blue { color: #60a5fa; }
+
+.hero__biz-arrow {
+  position: absolute;
+  bottom: 1.2rem; right: 1.5rem;
+  color: var(--color-slate-300);
+  font-size: 1.2rem;
+  transition: var(--transition-fast);
+}
+
+.hero__biz-card:hover .hero__biz-arrow { color: var(--color-cyan); transform: translateX(4px); }
+
+/* Scroll hint */
+.hero__scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.hero__scroll-hint span {
+  display: block;
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, transparent, var(--color-cyan));
+  margin: 0 auto;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Stats strip */
+.stats-strip {
+  background: rgba(10, 25, 47, 0.8);
+  border-top: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
+  padding: 2.5rem 0;
+}
+
+.stats-strip__inner {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.stats-strip__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.stats-strip__value {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 800;
+}
+
+.stats-strip__label {
+  font-size: 0.82rem;
+  color: var(--color-slate-200);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Services Preview */
+.services-preview {
+  background: var(--color-navy);
+}
+
+.services-preview__header { margin-bottom: 2.5rem; }
+
+.services-preview__grid { margin-top: 0; }
+
+.services-preview__card {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.services-preview__card--hw:hover {
+  border-color: rgba(59, 130, 246, 0.35);
+  box-shadow: var(--shadow-blue);
+}
+
+.services-preview__icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.services-preview__icon--blue { color: #60a5fa; }
+
+.services-preview__divider {
+  height: 1px;
+  background: var(--glass-border);
+  margin: 5rem 0;
+}
+
+/* CTA Banner */
+.cta-banner {
+  background: linear-gradient(135deg, rgba(100, 255, 218, 0.06) 0%, rgba(91, 33, 182, 0.06) 100%);
+  border-top: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
+  padding: 5rem 0;
+}
+
+.cta-banner__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .hero__biz-cards { grid-template-columns: 1fr; max-width: 100%; }
+  .hero__ctas { flex-direction: column; }
+  .cta-banner__inner { flex-direction: column; text-align: center; }
+}

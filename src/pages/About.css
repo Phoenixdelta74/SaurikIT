@@ -1,0 +1,87 @@
+/* ================================
+   About.css
+   ================================ */
+
+.about-hero {
+  position: relative;
+  padding: 10rem 0 6rem;
+  overflow: hidden;
+  background: var(--gradient-hero);
+  text-align: center;
+}
+
+.about-hero__blob {
+  position: absolute;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(100, 255, 218, 0.2) 0%, rgba(91,33,182,0.1) 60%, transparent 80%);
+  filter: blur(80px);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+.about-hero__content { position: relative; z-index: 1; }
+
+.about-hero__title {
+  margin: 1.5rem auto 1rem;
+  max-width: 680px;
+}
+
+.about-hero__sub {
+  color: var(--color-slate-100);
+  font-size: 1.1rem;
+  max-width: 580px;
+  line-height: 1.75;
+  margin: 0 auto;
+}
+
+/* Story section */
+.about-story {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.about-dual-card {
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.about-dual-card__item {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.about-dual-card__divider {
+  height: 1px;
+  background: var(--glass-border);
+}
+
+/* Values */
+.about-values {
+  background: rgba(10, 25, 47, 0.5);
+  border-top: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.about-value-card {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.about-value-card__icon { font-size: 2rem; }
+
+/* Team cards */
+.about-team-card { padding: 2.5rem 2rem; }
+
+@media (max-width: 768px) {
+  .about-story { grid-template-columns: 1fr; }
+  .about-story__visual { order: -1; }
+}

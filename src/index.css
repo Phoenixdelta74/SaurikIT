@@ -1,0 +1,327 @@
+/* ================================================================
+   SAURIK IT — Global Design System (v1)
+   src/index.css
+   ================================================================
+
+   This file is the SINGLE SOURCE OF TRUTH for all design tokens.
+   Every page and component references these CSS custom properties.
+   Editing this file changes the entire site consistently.
+
+   ARCHITECTURE:
+     1. CSS Custom Properties (:root) — tokens for colors, type, spacing
+     2. Reset — normalize browser defaults
+     3. Typography utilities — .heading-xl/lg/md, .text-gradient, etc.
+     4. Glass card — the key reusable UI surface
+     5. Buttons — .btn-primary (cyan), .btn-outline, .btn-blue (hardware)
+     6. Layout — .container, .section-pad, .grid-2/3/4
+     7. Tag / Badge — small uppercase pill (used as section labels)
+     8. Animations — fadeInUp, float, pulse-glow + helper classes
+     9. Responsive breakpoints — 1024px (tablet) and 640px (mobile)
+
+   COLOR SYSTEM:
+     Cyan (#64FFDA)  → Software & AI division, primary accents
+     Blue (#1E40AF)  → Hardware division, secondary accents
+     Navy (#0A192F)  → Background (all pages)
+     Indigo (#7C3AED)→ Gradient endpoint for brand elements
+
+   TO ADD A NEW COLOR TOKEN:
+     Add it under :root {} and use var(--your-token) in components.
+
+   FONTS (loaded from Google Fonts in index.html via preconnect):
+     --font-display: 'Outfit'  → headings, buttons, labels
+     --font-body:   'Inter'    → body text, descriptions
+   ================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+
+/* ── Color Tokens ─────────────────────────── */
+:root {
+  /* Brand */
+  --color-navy:       #0A192F;
+  --color-navy-mid:   #112240;
+  --color-navy-light: #1D3461;
+  --color-cyan:       #64FFDA;
+  --color-cyan-dim:   rgba(100, 255, 218, 0.12);
+  --color-indigo:     #5B21B6;
+  --color-indigo-mid: #7C3AED;
+
+  /* Neutrals */
+  --color-white:      #F8FAFC;
+  --color-slate-100:  #CBD5E1;
+  --color-slate-200:  #94A3B8;
+  --color-slate-300:  #64748B;
+
+  /* Hardware accent */
+  --color-utility-blue: #1E40AF;
+  --color-blue-light:   #3B82F6;
+  --color-blue-bg:      rgba(30, 64, 175, 0.08);
+
+  /* Semantic */
+  --color-bg:         var(--color-navy);
+  --color-surface:    var(--color-navy-mid);
+  --color-border:     rgba(100, 255, 218, 0.1);
+  --color-text:       var(--color-white);
+  --color-text-muted: var(--color-slate-200);
+
+  /* Gradients */
+  --gradient-brand: linear-gradient(135deg, var(--color-cyan) 0%, var(--color-indigo-mid) 100%);
+  --gradient-hero:  linear-gradient(160deg, #0A192F 0%, #112240 50%, #1a1040 100%);
+  --gradient-hw:    linear-gradient(160deg, #0d1b2e 0%, #0a192f 60%, #0f2460 100%);
+
+  /* Glass */
+  --glass-bg:     rgba(17, 34, 64, 0.6);
+  --glass-border: rgba(100, 255, 218, 0.15);
+  --glass-blur:   blur(16px);
+
+  /* Typography */
+  --font-display: 'Outfit', sans-serif;
+  --font-body:    'Inter', sans-serif;
+
+  /* Spacing scale */
+  --space-xs:  0.5rem;
+  --space-sm:  1rem;
+  --space-md:  2rem;
+  --space-lg:  4rem;
+  --space-xl:  8rem;
+
+  /* Border radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+
+  /* Transitions */
+  --transition-fast:   all 0.2s ease;
+  --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow:   all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Shadows */
+  --shadow-card:  0 4px 32px rgba(0, 0, 0, 0.3);
+  --shadow-glow:  0 0 40px rgba(100, 255, 218, 0.15);
+  --shadow-hover: 0 8px 48px rgba(0, 0, 0, 0.4);
+  --shadow-blue:  0 0 32px rgba(59, 130, 246, 0.2);
+}
+
+/* ── Reset ────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-navy);
+  color: var(--color-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a  { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+button { cursor: pointer; font-family: inherit; }
+
+/* ── Typography Utilities ─────────────────── */
+.font-display { font-family: var(--font-display); }
+
+.heading-xl {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.heading-lg {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.heading-md {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.text-muted { color: var(--color-text-muted); }
+.text-cyan  { color: var(--color-cyan); }
+.text-gradient {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Glass Card ───────────────────────────── */
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius: var(--radius-lg);
+  transition: var(--transition-smooth);
+}
+
+.glass-card:hover {
+  border-color: rgba(100, 255, 218, 0.35);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-4px);
+}
+
+/* ── Buttons ──────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 2rem;
+  background: var(--color-cyan);
+  color: var(--color-navy);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: none;
+  border-radius: var(--radius-md);
+  transition: var(--transition-smooth);
+  letter-spacing: 0.02em;
+}
+
+.btn-primary:hover {
+  background: #fff;
+  box-shadow: 0 0 24px rgba(100, 255, 218, 0.6);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 2rem;
+  background: transparent;
+  color: var(--color-cyan);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: 1px solid var(--color-cyan);
+  border-radius: var(--radius-md);
+  transition: var(--transition-smooth);
+  letter-spacing: 0.02em;
+}
+
+.btn-outline:hover {
+  background: var(--color-cyan-dim);
+  box-shadow: 0 0 20px rgba(100, 255, 218, 0.3);
+  transform: translateY(-2px);
+}
+
+.btn-blue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 2rem;
+  background: var(--color-utility-blue);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: none;
+  border-radius: var(--radius-md);
+  transition: var(--transition-smooth);
+}
+
+.btn-blue:hover {
+  background: var(--color-blue-light);
+  box-shadow: var(--shadow-blue);
+  transform: translateY(-2px);
+}
+
+/* ── Layout ───────────────────────────────── */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+.section-pad {
+  padding: var(--space-xl) 0;
+}
+
+.section-pad-sm {
+  padding: var(--space-lg) 0;
+}
+
+/* ── Tag / Badge ──────────────────────────── */
+.tag {
+  display: inline-block;
+  padding: 0.3rem 0.85rem;
+  background: var(--color-cyan-dim);
+  color: var(--color-cyan);
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 100px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid rgba(100, 255, 218, 0.2);
+}
+
+/* ── Divider ──────────────────────────────── */
+.divider {
+  width: 60px;
+  height: 3px;
+  background: var(--gradient-brand);
+  border-radius: 2px;
+  margin: var(--space-sm) 0;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-navy); }
+::-webkit-scrollbar-thumb { background: var(--color-navy-light); border-radius: 3px; }
+
+/* Animation helpers */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(100, 255, 218, 0.2); }
+  50%       { box-shadow: 0 0 40px rgba(100, 255, 218, 0.5); }
+}
+
+.animate-fade-up {
+  animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-float { animation: float 4s ease-in-out infinite; }
+
+/* Responsive grid helpers */
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-md); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-md); }
+
+@media (max-width: 1024px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .container { padding: 0 1.2rem; }
+}
