@@ -8,6 +8,34 @@ Official website for Saurik IT Pvt Ltd — an end-to-end IT partner delivering S
 
 ## 🚀 Quick Start
 
+## Install Node.js and npm (Windows)
+
+`npm` is included with Node.js. Install Node.js first; you do not need to install npm separately.
+
+1. Download the **LTS** version of Node.js from [nodejs.org](https://nodejs.org/).
+2. Run the installer and keep the default options enabled, including **Add to PATH**.
+3. Finish the installation, then close and reopen PowerShell or Command Prompt.
+4. Verify that both Node.js and npm are available:
+
+   ```powershell
+   node --version
+   npm --version
+   ```
+
+   Each command should print a version number.
+
+5. Open PowerShell in this project folder and install the project dependencies:
+
+   ```powershell
+   npm install
+   ```
+
+If PowerShell still says that `npm` is not recognized, restart the terminal. On Windows, you can also run:
+
+```powershell
+npm.cmd install
+```
+
 ```bash
 # 1. Install dependencies
 npm install
